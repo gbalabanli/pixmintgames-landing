@@ -66,6 +66,34 @@ Confirmed 2026-11-10. Verification method in brackets.
 - [x] REQ-13 — Enforce HTTPS after cert approval; full production matrix (http/https x apex/www x both
       domains) + TLS check + evidence report. [`https_enforced: true`, cert approved, statuses match]
 
+## Play release completion (2026-11-11)
+
+State: **8 of 14 app-content tasks complete**, AAB uploaded as a draft internal release. Nothing
+published yet. The remaining items are blocked in the Play Console UI (Material widgets re-render and
+discard input), not by missing information.
+
+- [x] REQ-17a — Tester emails identified: `1onurburc@gmail.com`, `b***********@gmail.com`.
+- [ ] REQ-17b — Email list created and assigned to internal testing. Blocked: the "Create email list"
+      dialog accepts the name and both addresses but "Save changes" does not persist (list absent
+      after reload). Retry by hand: Test and release → Testing → Internal testing → Testers tab →
+      Create email list → name + both addresses → Save.
+- [ ] REQ-18 — Data safety. Blocked: the wizard's step 2 re-renders after each answer and the
+      preview collapsed to "No data collection declared", which is false (Crashlytics + Analytics).
+      Required answers: collect = Yes; encrypted in transit = Yes; no account creation; no external
+      login; deletion via email = Yes; data types = Crash logs (optional, app functionality),
+      App interactions (optional, analytics), Device or other IDs (optional, analytics).
+      Verify the preview names those three types before saving.
+- [ ] REQ-19 — Trader status. Owner decision (DSA). Trader = business contact details shown on the
+      listing; non-trader = no public address. Changeable later.
+- [ ] REQ-20 — Publish the `0.7.0 (6) - first internal test` release (currently Draft): Test and
+      release → Internal testing → Edit release → Next → Save and publish.
+- [ ] REQ-21 — Production rollout after internal verification (needs Google review, 1-7 days).
+
+Already verified in this release: AAB upload (59.3 MB, optimized), release name + `<en-US>` notes,
+store listing saved (title, short + full description, icon, feature graphic, 6 screenshots),
+content rating applied (ESRB Everyone / IARC 3+ / USK All ages / ACB General), category Casual,
+contact details incl. `+905316378417`, privacy policy URL.
+
 ## Second pass (2026-11-10, approved)
 
 - [x] REQ-14 — Palette v2 in `site/assets/styles.css`: near-black ink `#0B0810`, surface `#171221`,
