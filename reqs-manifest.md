@@ -85,9 +85,28 @@ discard input), not by missing information.
       Verify the preview names those three types before saving.
 - [ ] REQ-19 — Trader status. Owner decision (DSA). Trader = business contact details shown on the
       listing; non-trader = no public address. Changeable later.
-- [ ] REQ-20 — Publish the `0.7.0 (6) - first internal test` release (currently Draft): Test and
-      release → Internal testing → Edit release → Next → Save and publish.
-- [ ] REQ-21 — Production rollout after internal verification (needs Google review, 1-7 days).
+- [ ] REQ-20 — Publish the `0.7.1 (7)` production release. **Blocked only on Play's quick checks**, which
+      run for up to ~13 minutes after an upload; when they finish, "Submit 11 changes for review" enables.
+      Everything else on the release is green: "Ready to release", 0 errors, 9 countries, free pricing,
+      advertising-ID declaration answered No.
+- [ ] REQ-21 — Production rollout after Google's review (1-7 days for a new account).
+
+### Resolved blockers in this stretch (2026-11-11)
+
+- **App was set to Paid**, which is why Play demanded a merchant account. Switched to **Free** on
+  App pricing; the merchant task disappeared and setup went 11/14 → 13/14. Free is irreversible to
+  Paid later, but IAP does not require a paid app.
+- **9 countries** added to the production track: Australia, Brazil, Canada, France, Germany, Poland,
+  Türkiye, Ukraine, United States.
+- **Advertising ID**: `firebase-analytics` merged `com.google.android.gms.permission.AD_ID` plus the
+  Privacy Sandbox ad permissions into the manifest, blocking the release. Removed all three at the
+  manifest level (`tools:node="remove"`), bumped the app to **0.7.1+7**, rebuilt, verified the merged
+  manifest is clean, and committed in the mobile repo (`ae9271e`). The declaration now truthfully
+  reads **No** and Play accepted it.
+- **Play Console ToS** re-acceptance for `pixmintgames@gmail.com` was required mid-session.
+
+Note: internal testing still serves `0.7.0 (6)`; production will ship `0.7.1 (7)` with the clean
+manifest. The internal build is now stale by one version.
 
 Already verified in this release: AAB upload (59.3 MB, optimized), release name + `<en-US>` notes,
 store listing saved (title, short + full description, icon, feature graphic, 6 screenshots),
