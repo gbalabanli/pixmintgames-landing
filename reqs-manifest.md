@@ -85,11 +85,13 @@ discard input), not by missing information.
       Verify the preview names those three types before saving.
 - [ ] REQ-19 — Trader status. Owner decision (DSA). Trader = business contact details shown on the
       listing; non-trader = no public address. Changeable later.
-- [ ] REQ-20 — Publish the `0.7.1 (7)` production release. **Blocked only on Play's quick checks**, which
-      run for up to ~13 minutes after an upload; when they finish, "Submit 11 changes for review" enables.
-      Everything else on the release is green: "Ready to release", 0 errors, 9 countries, free pricing,
-      advertising-ID declaration answered No.
-- [ ] REQ-21 — Production rollout after Google's review (1-7 days for a new account).
+- [x] REQ-20 — Internal testing now serves **0.7.1 (7)**, matching production: v7 attached from the
+      artifact library (no 59 MB re-upload), release `0.7.1 (7) - internal test`, published
+      11 Nov 12:55. Advertising-ID declaration corrected from Yes to **No** — it had saved as Yes,
+      which is what produced the "manifest lacks AD_ID" error on the internal release.
+- [ ] REQ-21 — Production rollout: **submitted, in review** (`Active — Release 0.7.1 (7) - first
+      production release in review`, 9 countries). Review was deliberately restarted so the accurate
+      No declaration went with it; quick checks take ~12 min, then Google reviews (1-7 days).
 
 ### Resolved blockers in this stretch (2026-11-11)
 
