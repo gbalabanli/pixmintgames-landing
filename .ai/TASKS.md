@@ -97,7 +97,7 @@ Legend: `[ ]` not started · `[/]` in progress · `[x]` done and verified.
 
 ## Open items (TODO)
 
-Owner: project owner (Bora). Resolve before or shortly after launch.
+Owner: project owner. Resolve before or shortly after launch.
 
 - [x] **REQ-09..13 pending:** local Playwright acceptance, GitHub repo + Pages, Cloudflare DNS/redirects,
       HTTPS enforcement.

@@ -165,7 +165,7 @@ wave 6  REQ-13                                              (needs REQ-10..12 gr
 
 | 2026-11-10 | REQ-14 | tokens live (`--brand #FF5E1A`, `--ink #0B0810`, `--border #403A64`); contrast 6.50 brand/ink, 6.00 brand/surface, 8.46 muted/surface, 18.78 cream/ink; `@media (color-gamut: p3)` block parsed; glows render as `color-mix()` shadows; card 912px wide at 1440, 327px at 390; 0 console messages; no overflow |
 | 2026-11-10 | REQ-15 | `noindex, nofollow` + `googlebot` on all 3 pages (verified locally and on production); `robots.txt` serves the `Disallow: /` block with the launch-flip comment; `sitemap.xml` intact and unreferenced |
-| 2026-11-10 | REQ-16 | legal line identical on index/privacy/404 (`PixMint Games · Aydınevler Mahallesi 32/3, 34854 İstanbul (Anadolu), Türkiye`); contact card has `Developer:`; privacy §1 + §16 name the controller; JSON-LD carries `legalName` + full `PostalAddress` |
+| 2026-11-10 | REQ-16 | legal line identical on index/privacy/404 (`PIXMINT GAMES · Aydınevler Mahallesi 32/3, 34854 İstanbul (Anadolu), Türkiye`); contact card has `Developer:`; privacy §1 + §16 name the controller; JSON-LD carries `legalName` + full `PostalAddress` |
 Production screenshots: `%TEMP%\opencode\pixmint-proof\prod-index-1440.png`, `prod-index-390.png`,
 `prod-404-390.png`. Palette-v2 screenshots: `v2-index-1440.png`, `v2-index-390.png`,
 `v2-privacy-1440.png`, `v2-404-1440.png`, `live-index-1440.png`, `live-index-390.png`. Release run: `https://github.com/gbalabanli/pixmintgames-landing/actions`.

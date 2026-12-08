@@ -5,6 +5,39 @@ not silently reverse.
 
 ---
 
+## 2026-12-08 — Studio name replaces the personal name, on the site and in git history
+
+**Goal:** the public site carries no personal name. Wherever a developer or controller name is
+needed, it is `PixMint Games`.
+
+### What shipped
+
+- `site/index.html`: JSON-LD `legalName` is `PixMint Games`, the contact card reads
+  `Developer: PixMint Games`, and the footer legal line reads
+  `PIXMINT GAMES · Aydınevler Mahallesi 32/3, 34854 İstanbul (Anadolu), Türkiye`.
+- `site/privacy.html`: §1 names `PixMint Games` as the data controller without a personal
+  proprietor, and §16 plus the footer use the studio name.
+- `site/404.html`: footer legal line matches the other two pages.
+- Docs: `AGENTS.md`, `.ai/TASKS.md` and the earlier entries of this file describe the D&B/UPIK
+  record through the studio name; `AGENTS.md` gains a rule against reintroducing a personal name.
+- **History rewritten:** every commit was tree-filtered to the same substitution and `main` was
+  force-pushed, so no reachable commit carries the name. Old SHAs are gone; the SHAs quoted in
+  `reqs-manifest.md` no longer resolve.
+
+### Decisions
+
+1. **Only the name changes.** The address, `contact@pixmintgames.com`, and the DUNS number stay; they
+   are the studio's published legal details, not the founder's personal handle.
+2. **The purge covers docs, not just `site/`.** Content still present in an old commit is public, so
+   the substitution ran over the whole tree, `reqs-manifest.md` included — name-only edits there, plus
+   redaction of the tester email that was built from the name; the tracker's structure and requirement
+   text are untouched.
+3. **A force-push is acceptable here.** The repo is a single-owner marketing site with no forks or
+   collaborators, and Pages rebuilds from `main`, so rewritten history costs nothing operationally.
+   GitHub may keep orphaned objects reachable by SHA for a while; they are unreachable from `main`.
+
+---
+
 ## 2026-11-10 — Google Play developer account (organization)
 
 **Goal:** create the Play Console account required to publish PixMint, under the studio identity rather
@@ -14,7 +47,8 @@ than a personal one.
 
 - Organization account **PixMint Games**, ID `8589205052734638037`, owned by
   `pixmintgames@gmail.com`. The owning account is permanent.
-- Google payments profile created and linked; legal identity comes from D&B: `PIXMINT GAMES`,
+- Google payments profile created and linked; legal identity comes from D&B: the registered
+  sole proprietorship behind `PIXMINT GAMES`,
   DUNS `751177348`, `32/3 AYDINEVLER MAHALLESI / SANAYI CADDESI, MALTEPE / Istanbul (Anatolia) 34854 /
   Türkiye`. USD 25 registration fee paid.
 - Public profile: developer name `PixMint Games`, public phone `+905301178034`,
@@ -81,8 +115,8 @@ every page; and keep the pre-launch site out of every search index. Shipped 2026
 ### What shipped
 
 - **Footer legal line** trimmed and set in caps: `PIXMINT GAMES · Aydınevler Mahallesi 32/3,
-  34854 İstanbul (Anadolu), Türkiye` (the studio name was redundant there; the developer name is
-  now uppercase everywhere it appears, including the contact card, privacy §1/§16 and JSON-LD
+  34854 İstanbul (Anadolu), Türkiye` (the studio name now carries the line; the developer name is
+  set uppercase everywhere it appears, including the contact card, privacy §1/§16 and JSON-LD
   `legalName`).
 - **Palette v2** in `site/assets/styles.css`: `--ink #0B0810`, `--surface #171221`,
   `--surface-subtle #110D18`, `--border #403A64`, `--brand #FF5E1A` (hsl 18 100% 55%),

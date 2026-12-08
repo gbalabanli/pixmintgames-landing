@@ -206,9 +206,12 @@ links pointed at `contact@`.
   `pixmintgames@gmail.com`. The owning Google account is permanent — it cannot be changed after
   creation; additional people must be invited as members.
 - **Legal identity comes from the Google payments profile**, which mirrors Dun & Bradstreet:
-  `PIXMINT GAMES`, DUNS `751177348`, `32/3 AYDINEVLER MAHALLESI / SANAYI CADDESI, MALTEPE /
-  Istanbul (Anatolia) 34854 / Türkiye`. If Play rejects the organization, fix the record at D&B
-  (UPIK), not in Play Console.
+  the registered sole proprietorship behind `PIXMINT GAMES`, DUNS `751177348`,
+  `32/3 AYDINEVLER MAHALLESI / SANAYI CADDESI, MALTEPE / Istanbul (Anatolia) 34854 / Türkiye`.
+  If Play rejects the organization, fix the record at D&B (UPIK), not in Play Console.
+- **The site names only the studio.** `site/index.html`, `site/privacy.html`, `site/404.html`, and all
+  repo docs use `PixMint Games` as the developer/controller name. Do not reintroduce a personal name
+  on any page or in any tracked file.
 - **Search Console:** *domain* property `pixmintgames.com`, owned by `pixmintgames@gmail.com`,
   verified with the apex TXT record
   `google-site-verification=ZeV33dNdGh8Rf7CCP6Vg0CzXcmM4aPYKZ7Eicx_LX7M`.
