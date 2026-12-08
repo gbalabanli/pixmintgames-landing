@@ -83,14 +83,13 @@ Legend: `[ ]` not started · `[/]` in progress · `[x]` done and verified.
       `color-mix()` glow tokens; body ambient radial wash; single Games card full width; disabled
       CTA keeps its label colour.
       *Done when:* contrast >= AA on every text pair, Playwright 1440 + 390, no overflow.
-- [x] **REQ-15 — Indexing off.** `noindex, nofollow` + `googlebot` metas on `index.html`,
-      `privacy.html`, and `404.html`; `robots.txt` `User-agent: *` / `Disallow: /` with the
-      launch-flip comment; sitemap kept but unreferenced.
-      *Done when:* metas present on all three pages, robots body exact, sitemap file intact.
-- [x] **REQ-16 — Legal identity.** `PixMint Games` +
-      `Aydınevler Mahallesi 32/3, 34854 İstanbul (Anadolu), Türkiye` in the index footer + contact
-      card, privacy §1 and §16, the privacy/404 footers, and JSON-LD (`legalName` + full
-      `PostalAddress`).
+- [x] **REQ-15 — Indexing off (superseded 2026-12-08).** Shipped `noindex, nofollow` + `googlebot`
+      metas on `index.html`, `privacy.html`, `404.html`; `robots.txt` `User-agent: *` / `Disallow: /`
+      with the launch-flip comment; sitemap kept but unreferenced. All three layers were flipped to
+      indexable at launch — see the indexing item under Open items.
+- [x] **REQ-16 — Legal identity.** `PixMint Games` + `İstanbul - Türkiye` in the index footer +
+      contact card, privacy §1 and §16, the privacy/404 footers, and JSON-LD (`legalName` +
+      `PostalAddress` with locality `İstanbul`, country `TR`).
       *Done when:* all locations updated, no placeholder text.
 
 ---
@@ -101,15 +100,17 @@ Owner: project owner. Resolve before or shortly after launch.
 
 - [x] **REQ-09..13 pending:** local Playwright acceptance, GitHub repo + Pages, Cloudflare DNS/redirects,
       HTTPS enforcement.
-- [x] **Legal entity details — shipped 2026-11-10.** Registered identity recorded as
-      `PixMint Games`, `Aydınevler Mahallesi 32/3, 34854 İstanbul
-      (Anadolu), Türkiye`. Applied to the index footer + contact card (`Developer:` line), privacy
-      §1 (controller) and §16 (contact block), the privacy/404 footers, and the index JSON-LD
-      (`legalName` + `PostalAddress`).
-- [ ] **Enable indexing at launch.** Flip the three pages' robots metas to `index, follow`, remove
-      the `User-agent: *` / `Disallow: /` pair from `site/robots.txt`, and restore
-      `Sitemap: https://pixmintgames.com/sitemap.xml`. All three edits together; see `AGENTS.md` →
-      Indexing.
+- [x] **Legal entity details — shipped 2026-11-10, address shortened 2026-12-08.** Registered
+      identity recorded as `PixMint Games`; the site publishes the short address
+      `İstanbul - Türkiye`. Applied to the index footer + contact card (`Location:` and
+      `Developer:` lines), privacy §1 (controller) and §16 (contact block), the privacy/404 footers,
+      and the index JSON-LD (`legalName` + `PostalAddress`).
+- [x] **Enable indexing — shipped 2026-12-08.** All three pages flipped to `index, follow`
+      (robots + googlebot), `site/robots.txt` now serves `User-agent: *` / `Allow: /` plus
+      `Sitemap: https://pixmintgames.com/sitemap.xml`, and the sitemap `lastmod` dates were bumped to
+      2026-12-08. All three edits landed together; see `AGENTS.md` → Indexing.
+- [ ] **Search Console submit.** Add `https://pixmintgames.com/sitemap.xml` in the domain property
+      and request indexing for `/` after the Pages deploy goes green.
 - [x] **Contact mailbox — live 2026-11-10.** Cloudflare Email Routing enabled on `pixmintgames.com`
       (MX `route1/2/3.mx.cloudflare.net`, SPF `include:_spf.mx.cloudflare.net`, DKIM
       `cf2024-1._domainkey`), destination `pixmintgames@gmail.com` verified, rule

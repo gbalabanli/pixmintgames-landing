@@ -57,8 +57,8 @@ pixmint.games           ── proxied placeholder (192.0.2.1) → Single Redire
 | `site/privacy.html` | Standalone privacy policy used as the Play Console privacy URL. Covers Firebase Analytics (opt-in, off by default), Crashlytics (opt-out, on), no ad SDKs, no website cookies, retention, children, GDPR/CCPA, deletion contact. | Legal review only |
 | `site/404.html` | Branded not-found page with a link back to `/`. Served by Pages for unknown paths. | Rare |
 | `site/CNAME` | Exactly `pixmintgames.com`. Tells Pages which custom domain the artifact belongs to. | Never, unless the domain changes |
-| `site/robots.txt` | Blocks every crawler pre-launch: `User-agent: *` / `Disallow: /`, with the `Sitemap:` line commented out and a launch-flip comment. | Flip once at launch |
-| `site/sitemap.xml` | Canonical `https://pixmintgames.com/` and `/privacy.html` entries only. Never list alias hosts or 404. Kept current but unreferenced while indexing is off. | When pages are added/removed |
+| `site/robots.txt` | Indexing **enabled**: `User-agent: *` / `Allow: /` plus the live `Sitemap:` line. | Only if indexing is turned off again |
+| `site/sitemap.xml` | Canonical `https://pixmintgames.com/` and `/privacy.html` entries only. Never list alias hosts or 404. Referenced from `robots.txt`. | When pages are added/removed |
 | `site/assets/*.png`, `site/assets/favicon.ico` | Icons and OG card, all referenced from `<head>`; `site/favicon.ico` is a root copy so `/favicon.ico` resolves. | Asset refresh |
 | `site/assets/wordmark.svg` | Vector brand mark, referenced by `site/404.html` only (the landing header uses a text logo). | Asset refresh |
 | `site/assets/styles.css` | All layout and theming. Brand tokens are CSS custom properties on `:root`, with a `color-gamut: p3` override block and `color-mix()` glow tokens. Includes skip link, focus-visible rings, reduced-motion handling, and sticky-header scroll margin. | Design changes |
@@ -67,9 +67,9 @@ pixmint.games           ── proxied placeholder (192.0.2.1) → Single Redire
 
 Everything outside `site/` is invisible to production. That includes `.ai/`, docs, and the workflow.
 
-**Indexing is disabled pre-launch:** all three pages carry `noindex, nofollow` metas (robots +
-googlebot) and `robots.txt` disallows every crawler; `sitemap.xml` is kept but unreferenced. Flip all
-three at launch — see `AGENTS.md` → Indexing.
+**Indexing is enabled since 2026-12-08:** all three pages carry `index, follow` metas (robots +
+googlebot), `robots.txt` allows every crawler and points at the sitemap, and `sitemap.xml` is
+referenced. Turning it off again means flipping all three layers — see `AGENTS.md` → Indexing.
 
 ## Content change lifecycle
 

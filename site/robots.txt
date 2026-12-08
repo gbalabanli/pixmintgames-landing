@@ -1,12 +1,7 @@
-# Indexing is intentionally DISABLED (pre-launch).
-# Every crawler is blocked, and the pages additionally carry
-# <meta name="robots" content="noindex, nofollow">.
-#
-# To launch: delete the "User-agent / Disallow" pair below, restore the
-# "Sitemap:" line, and switch the robots metas in the three pages to
-# "index, follow".
+# Indexing is ENABLED (launched 2026-12-08).
+# Every crawler may index the public pages; the pages carry
+# <meta name="robots" content="index, follow">.
 User-agent: *
-Disallow: /
+Allow: /
 
-# Sitemap intentionally omitted while indexing is blocked:
-# Sitemap: https://pixmintgames.com/sitemap.xml
+Sitemap: https://pixmintgames.com/sitemap.xml

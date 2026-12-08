@@ -5,6 +5,60 @@ not silently reverse.
 
 ---
 
+## 2026-12-08 — Launch flip: indexing enabled for Google and every other crawler
+
+**Goal:** the site goes live in search. The owner asked to remove the Google/other-crawler blocks
+and publish.
+
+### What shipped
+
+- `site/robots.txt` rewritten: `User-agent: *` / `Allow: /` and a live
+  `Sitemap: https://pixmintgames.com/sitemap.xml`. No `Disallow` left.
+- `site/index.html`, `site/privacy.html`, `site/404.html`: both robots metas (`robots` and
+  `googlebot`) changed from `noindex, nofollow` to `index, follow`.
+- `site/sitemap.xml`: `lastmod` bumped to `2026-12-08` for both URLs.
+- Docs: `AGENTS.md` → Indexing rewritten as "live", file-layout comments and verification checklist
+  updated; `.ai/ARCHITECTURE.md` indexing paragraph updated; `.ai/TASKS.md` REQ-15 marked superseded
+  and the launch-flip open item closed, replaced by a Search Console submit item.
+
+### Decisions
+
+1. **All three layers flipped together.** Metas alone would still hide the sitemap; `robots.txt`
+   alone would still leave `noindex` in the HTML.
+2. **`404.html` is indexable too**, per the original launch plan. Pages serves it with a 404 status,
+   so crawlers drop it on their own; no special-casing needed.
+3. **Deploy is the publish step.** Pushing `site/` to `main` triggers `pages.yml`; verification is
+   the green run plus `curl` against production, not a local preview.
+
+---
+
+## 2026-12-08 — Public address shortened to `İstanbul - Türkiye`
+
+**Goal:** the site publishes a city-level address instead of the full street address. The owner
+asked for `İstanbul - Türkiye`; the registered D&B street address is no longer printed on any page.
+
+### What shipped
+
+- `site/index.html`: footer legal line is `PIXMINT GAMES · İstanbul - Türkiye`; the contact card
+  `Location:` reads `İstanbul - Türkiye`; JSON-LD `PostalAddress` drops `streetAddress`,
+  `addressRegion` and `postalCode`, keeping `addressLocality: İstanbul` and `addressCountry: TR`.
+- `site/privacy.html`: §1 says the studio is "based in İstanbul - Türkiye", §16 shows
+  `İstanbul - Türkiye`, footer legal line matches index/404.
+- `site/404.html`: footer legal line matches.
+- Docs: `AGENTS.md` verification line updated and a new rule added — the site uses the short form,
+  the D&B record in the same file stays as provenance only; `.ai/TASKS.md` REQ-16 updated.
+
+### Decisions
+
+1. **One string everywhere:** `İstanbul - Türkiye`, exactly as the owner wrote it (Turkish
+   orthography, spaced hyphen). Do not "improve" it to a comma form.
+2. **The D&B street address is still the legal record.** It stays documented in `AGENTS.md`/this
+   file for Play Console work; it just is not published on the site.
+3. **No effective-date bump:** the privacy policy's substance did not change, only the published
+   contact address, so the 10 November 2026 effective date stands.
+
+---
+
 ## 2026-12-08 — Studio name replaces the personal name, on the site and in git history
 
 **Goal:** the public site carries no personal name. Wherever a developer or controller name is

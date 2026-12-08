@@ -62,8 +62,8 @@ PixmintGamesLanding/
 │   ├── privacy.html              # privacy policy (Play Console URL)
 │   ├── 404.html                  # custom not-found page (served by Pages)
 │   ├── CNAME                     # pixmintgames.com
-│   ├── robots.txt                # blocks every crawler pre-launch; see Indexing
-│   ├── sitemap.xml               # canonical URLs; unreferenced while indexing is off
+│   ├── robots.txt                # crawlers allowed; points at the sitemap (live since 2026-12-08)
+│   ├── sitemap.xml               # canonical URLs, referenced from robots.txt
 │   ├── favicon.ico               # root copy so /favicon.ico resolves
 │   └── assets/
 │       ├── styles.css            # all styling, brand tokens as CSS custom properties
@@ -209,6 +209,9 @@ links pointed at `contact@`.
   the registered sole proprietorship behind `PIXMINT GAMES`, DUNS `751177348`,
   `32/3 AYDINEVLER MAHALLESI / SANAYI CADDESI, MALTEPE / Istanbul (Anatolia) 34854 / Türkiye`.
   If Play rejects the organization, fix the record at D&B (UPIK), not in Play Console.
+- **Public address on the site is the short form `İstanbul - Türkiye`** (owner's decision,
+  2026-12-08). The full D&B street address above stays the record of the registered entity; do not
+  paste it back onto any page unless the owner asks for it.
 - **The site names only the studio.** `site/index.html`, `site/privacy.html`, `site/404.html`, and all
   repo docs use `PixMint Games` as the developer/controller name. Do not reintroduce a personal name
   on any page or in any tracked file.
@@ -222,23 +225,22 @@ links pointed at `contact@`.
   declaration, and phone verification (the phone step stays blocked until identity and organization
   are approved).
 
-## Indexing (pre-launch)
+## Indexing (live)
 
-Indexing is **deliberately disabled** until launch, on both crawler layers:
+Indexing is **enabled** since the 2026-12-08 launch, on both crawler layers:
 
-- `site/robots.txt` serves `User-agent: *` / `Disallow: /`; its `Sitemap:` line is commented out.
+- `site/robots.txt` serves `User-agent: *` / `Allow: /` and points at
+  `Sitemap: https://pixmintgames.com/sitemap.xml`.
 - `site/index.html`, `site/privacy.html`, and `site/404.html` each carry
-  `<meta name="robots" content="noindex, nofollow">` and the same `googlebot` meta.
+  `<meta name="robots" content="index, follow">` and the same `googlebot` meta.
 
-`site/sitemap.xml` is kept current but unreferenced, so it can be re-exposed at launch. The launch
-flip is exactly three edits, and they must land together:
+`site/sitemap.xml` lists the two canonical public URLs (`/` and `/privacy.html`) with `lastmod`
+dates; keep it current when a page's content changes. If indexing ever has to be turned off again,
+flip all three layers together (metas, `robots.txt` body, and the `Sitemap:` reference) — flipping
+one layer only leaves the other two contradicting it.
 
-1. In `site/robots.txt`, remove the `User-agent: *` / `Disallow: /` pair.
-2. In `site/robots.txt`, restore `Sitemap: https://pixmintgames.com/sitemap.xml`.
-3. In all three pages, change both robots metas to `index, follow`.
-
-Do not flip one layer only: metas alone still leave the sitemap hidden, and `robots.txt` alone still
-leaves `noindex` in the HTML.
+Post-launch follow-up: submit `https://pixmintgames.com/sitemap.xml` in Search Console and request
+indexing for `/`, so the two pages get crawled without waiting for the next natural pass.
 
 ## Verification checklist
 
@@ -250,12 +252,11 @@ Run before declaring any site change done. Each item maps to a requirement in `r
 - [ ] Playwright screenshots at 1440px and 390px: no overflow, no overlap, header offset correct.
 - [ ] Console clean (no errors, no failed requests) and no requests to nonexistent files.
 - [ ] `site/CNAME` contains exactly `pixmintgames.com`.
-- [ ] `sitemap.xml` lists only canonical `https://pixmintgames.com/...` URLs (unreferenced while
-      pre-launch).
-- [ ] All three pages still carry `noindex, nofollow` (robots + googlebot) and `robots.txt` is
-      `User-agent: *` / `Disallow: /` while pre-launch.
-- [ ] Legal line matches across index/privacy/404: `PIXMINT GAMES · Aydınevler Mahallesi 32/3,
-      34854 İstanbul (Anadolu), Türkiye`.
+- [ ] `sitemap.xml` lists only canonical `https://pixmintgames.com/...` URLs and is referenced from
+      `robots.txt`.
+- [ ] All three pages carry `index, follow` (robots + googlebot) and `robots.txt` is
+      `User-agent: *` / `Allow: /` with the live `Sitemap:` line.
+- [ ] Legal line matches across index/privacy/404: `PIXMINT GAMES · İstanbul - Türkiye`.
 - [ ] `404.html` renders through the server and through the Pages artifact path.
 - [ ] Image dimensions: favicon 32x32, apple-touch 180x180, icon 512x512, OG 1200x630; each < 200 KB.
 - [ ] Contrast >= 4.5:1 for body text on ink/surface backgrounds.
