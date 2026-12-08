@@ -25,7 +25,8 @@ Confirmed 2026-11-10. Verification method in brackets.
    data controller. **No bracket placeholders ship.** Exact vergi levhası name + registered address
    is a TODO in `.ai/TASKS.md`.
 2. `contact@pixmintgames.com` kept as the published contact (no mail routing in this release).
-3. Play Store CTA = non-link "Coming soon to Google Play" (never `href="#"`).
+3. Play Store CTA = non-link "Coming soon to Google Play" (never `href="#"`; superseded by REQ-22
+   on 2026-12-08).
 4. No social links; nav = About / Games / Privacy / Contact.
 5. Brand assets reused from `../PixMintGamesMobile/docs/brand` and `../PixMintGamesMobile/docs/store`.
 6. Repo is public (Free-plan Pages requirement).
@@ -169,3 +170,27 @@ wave 6  REQ-13                                              (needs REQ-10..12 gr
 Production screenshots: `%TEMP%\opencode\pixmint-proof\prod-index-1440.png`, `prod-index-390.png`,
 `prod-404-390.png`. Palette-v2 screenshots: `v2-index-1440.png`, `v2-index-390.png`,
 `v2-privacy-1440.png`, `v2-404-1440.png`, `live-index-1440.png`, `live-index-390.png`. Release run: `https://github.com/gbalabanli/pixmintgames-landing/actions`.
+
+## Follow-up — Google Play listing link (2026-12-08)
+
+- [x] REQ-22 — Replace the non-link “Coming soon to Google Play” state in the landing page's Games
+      card with a Google Play link whose `id` query parameter is exactly
+      `com.pixmint.offlinegames.nowifi`. [Rendered anchor href matches the exact listing URL at
+      desktop and mobile viewports; package identifier matches exactly. Playwright: exact href,
+      `target="_blank"`, `rel="noopener"` and `.btn` style; no horizontal overflow, console errors,
+      or failed requests at 1440px/390px. Screenshots: `.logs/REQ-22-index-1440.png`,
+      `.logs/REQ-22-index-390.png`. Listing publication remains an open follow-up.]
+
+## Follow-up — Link existing Play app and deploy (2026-12-08)
+
+- [x] REQ-23 — Keep the site/studio name unchanged as `PixMint Games` and retarget the Games-card
+      Google Play CTA to the existing PixMint Android app, package `com.pixmint.games`, replacing
+      the next-release package from REQ-22. Update tracking notes to reflect the selected current
+      app. [Served HTML has the exact `id=com.pixmint.games` href; static audit confirms no site-name
+      change; desktop/mobile layout evidence from REQ-22 remains applicable because CTA markup/style
+      did not change; browser MCP was locked during this href-only pass]
+- [/] REQ-24 — Commit the verified site and associated tracking/documentation changes to `main`,
+      push to trigger the GitHub Pages workflow, then verify the run succeeds and the live homepage
+      serves the expected Play Store URL. [Green Pages workflow + live HTML exact href]
+
+Dependency: REQ-24 requires REQ-23 verification to pass.

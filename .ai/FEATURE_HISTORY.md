@@ -5,6 +5,51 @@ not silently reverse.
 
 ---
 
+## 2026-12-08 — Google Play CTA corrected to existing app package (REQ-23)
+
+**Goal:** point the Games card at the existing PixMint Android app package selected by the owner,
+superseding REQ-22's future-package URL.
+
+### What shipped
+
+- `site/index.html`: changed only the Games CTA href to
+  `https://play.google.com/store/apps/details?id=com.pixmint.games`. The existing “Get it on Google
+  Play” label, `.btn` styling, `target="_blank"`, and `rel="noopener"` remain unchanged.
+- `.ai/TASKS.md`: recorded REQ-23 as done, marked the REQ-22 future-package URL superseded, and
+  retained listing-publication verification as an open follow-up.
+
+### Decisions
+
+1. Use the existing Android app package `com.pixmint.games`, not the future package
+   `com.pixmint.offlinegames.nowifi`. This owner-confirmed decision supersedes the REQ-22 link.
+2. Keep the site/studio name `PixMint Games` unchanged. The CTA configuration does not claim that
+   public listing availability or publication has been independently verified.
+3. No CSS, JavaScript, framework, dependency, or build step was added.
+
+---
+
+## 2026-12-08 — Google Play listing CTA (REQ-22)
+
+**Goal:** configure the Games card to point to the intended Google Play listing for the next release.
+
+### What shipped
+
+- `site/index.html`: replaced the inactive “Coming soon to Google Play” pill with a semantic external
+  anchor labeled “Get it on Google Play”, using the intended next-release URL and opening in a new
+  tab with `rel="noopener"`. This records link configuration only; publication under that package
+  has not been verified.
+- `.ai/TASKS.md`: recorded REQ-22 as CTA configuration and kept actual Play publication as an open
+  follow-up.
+
+### Decisions
+
+1. Reused the existing `.btn` styling; no CSS, JavaScript, framework, or build step was added.
+2. The original intended URL used package `com.pixmint.offlinegames.nowifi`; this URL is superseded by
+   REQ-23 in favor of the existing app package `com.pixmint.games`. Organization JSON-LD `sameAs` was
+   not changed.
+
+---
+
 ## 2026-12-08 — Launch flip: indexing enabled for Google and every other crawler
 
 **Goal:** the site goes live in search. The owner asked to remove the Google/other-crawler blocks

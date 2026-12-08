@@ -1,8 +1,8 @@
 # Tasks — PixMint Games landing release
 
-Source of truth for scope: `reqs-manifest.md` (16 requirements, six waves plus a second pass). This
-file mirrors that tracker with acceptance criteria and status. Update checkboxes as work lands; never
-edit the manifest.
+Source of truth for scope: `reqs-manifest.md` (16 baseline requirements across six waves and a second
+pass, plus follow-ups REQ-22 and REQ-23). This file mirrors that tracker with acceptance criteria and status.
+Update checkboxes as work lands; never edit the manifest.
 
 Legend: `[ ]` not started · `[/]` in progress · `[x]` done and verified.
 
@@ -92,6 +92,26 @@ Legend: `[ ]` not started · `[/]` in progress · `[x]` done and verified.
       `PostalAddress` with locality `İstanbul`, country `TR`).
       *Done when:* all locations updated, no placeholder text.
 
+## Follow-up — Google Play listing link (2026-12-08)
+
+- [x] **REQ-22 — Configure Google Play listing CTA.** Replace the Games card's inactive CTA with an
+      accessible external link to the intended next-release URL
+      `https://play.google.com/store/apps/details?id=com.pixmint.offlinegames.nowifi`, opening in a new
+      tab with `rel="noopener"` and reusing the existing button style. **Superseded by REQ-23:** the
+      future-package link was replaced with the existing Android app package.
+      *Done when:* the rendered desktop and mobile anchor used that exact URL and package ID.
+- [x] **REQ-23 — Point Google Play CTA at the existing Android app package.** Update the Games CTA to
+      `https://play.google.com/store/apps/details?id=com.pixmint.games`; retain its accessible label,
+      new-tab behavior, `rel="noopener"`, and button styling.
+      *Verified:* local server returned the exact href; CTA markup/style are unchanged from the
+      desktop/mobile Playwright proof under REQ-22, so that visual and overflow evidence still applies.
+      The shared Playwright browser was locked during this href-only pass.
+
+- [/] **REQ-24 — Deploy the verified link.** Commit the site and related tracker/docs changes to
+      `main`, push to trigger GitHub Pages, then verify the Pages workflow and live homepage URL.
+      *Done when:* the workflow is green and production HTML contains the exact
+      `id=com.pixmint.games` link.
+
 ---
 
 ## Open items (TODO)
@@ -120,9 +140,10 @@ Owner: project owner. Resolve before or shortly after launch.
       ID `8589205052734638037`, owner `pixmintgames@gmail.com`; payments profile mirrors DUNS
       `751177348`; website verification complete via the Search Console domain property.
       Outstanding (owner): identity documents, trader-status declaration, phone verification.
-- [ ] **Play Store listing URL.** Once the first app is published, replace the non-link
-      "Coming soon to Google Play" span in the Games card with the real listing URL (`target="_blank"`
-      + `rel="noopener"`), and update the JSON-LD `sameAs` if applicable.
+- [ ] **Verify/publish Google Play listing.** REQ-23 configures the Games CTA for the existing Android
+      package `com.pixmint.games`, superseding REQ-22's future-package URL
+      (`com.pixmint.offlinegames.nowifi`). Confirm listing availability before describing the CTA as
+      a verified public listing.
 - [ ] **Terms of service page (optional).** Only needed if the studio wants contractual terms
       separate from the privacy policy; would add `site/terms.html` plus a sitemap entry.
 - [ ] **Turkish locale (optional).** English-only was a locked decision for this release. A future
