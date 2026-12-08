@@ -107,10 +107,11 @@ Legend: `[ ]` not started · `[/]` in progress · `[x]` done and verified.
       desktop/mobile Playwright proof under REQ-22, so that visual and overflow evidence still applies.
       The shared Playwright browser was locked during this href-only pass.
 
-- [/] **REQ-24 — Deploy the verified link.** Commit the site and related tracker/docs changes to
+- [x] **REQ-24 — Deploy the verified link.** Commit the site and related tracker/docs changes to
       `main`, push to trigger GitHub Pages, then verify the Pages workflow and live homepage URL.
-      *Done when:* the workflow is green and production HTML contains the exact
-      `id=com.pixmint.games` link.
+      *Verified:* commit `dd567ff` pushed to `origin/main`; Pages run `48083110843` succeeded, and
+      the production homepage returned HTTP 200 with the exact `id=com.pixmint.games` href.
+      Playwright was not used because the shared browser was locked.
 
 ---
 

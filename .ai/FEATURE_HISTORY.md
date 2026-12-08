@@ -5,6 +5,24 @@ not silently reverse.
 
 ---
 
+## 2026-12-08 — Google Play CTA deployed (REQ-24)
+
+**Goal:** publish the corrected Google Play CTA to the canonical landing page.
+
+### What shipped
+
+- Pushed commit `dd567ff` to `origin/main` with only the four approved files:
+  `site/index.html`, `.ai/TASKS.md`, `.ai/FEATURE_HISTORY.md`, and `reqs-manifest.md`.
+- GitHub Pages run `48083110843` completed successfully. The live homepage returned HTTP 200 and
+  served the exact CTA href `https://play.google.com/store/apps/details?id=com.pixmint.games`.
+
+### Verification limitation
+
+- Playwright was not used because the shared browser was locked; production HTML was verified over
+  HTTP instead.
+
+---
+
 ## 2026-12-08 — Google Play CTA corrected to existing app package (REQ-23)
 
 **Goal:** point the Games card at the existing PixMint Android app package selected by the owner,

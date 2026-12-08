@@ -189,8 +189,11 @@ Production screenshots: `%TEMP%\opencode\pixmint-proof\prod-index-1440.png`, `pr
       app. [Served HTML has the exact `id=com.pixmint.games` href; static audit confirms no site-name
       change; desktop/mobile layout evidence from REQ-22 remains applicable because CTA markup/style
       did not change; browser MCP was locked during this href-only pass]
-- [/] REQ-24 — Commit the verified site and associated tracking/documentation changes to `main`,
+- [x] REQ-24 — Commit the verified site and associated tracking/documentation changes to `main`,
       push to trigger the GitHub Pages workflow, then verify the run succeeds and the live homepage
-      serves the expected Play Store URL. [Green Pages workflow + live HTML exact href]
+      serves the expected Play Store URL. [Commit `dd567ff`; Pages run `48083110843` succeeded;
+      production homepage returned HTTP 200 and exact
+      `https://play.google.com/store/apps/details?id=com.pixmint.games` href. Playwright not used
+      because the shared browser was locked.]
 
 Dependency: REQ-24 requires REQ-23 verification to pass.
